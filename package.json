@@ -1,0 +1,17 @@
+{
+  "name": "bowling-game",
+  "version": "1.0.0",
+  "description": "Professional 3D Bowling Game with Physics Engine",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "three": "^r128"
+  }
+}
