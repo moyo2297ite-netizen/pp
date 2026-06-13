@@ -1,99 +1,81 @@
-
-```html name="index.html"
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Professional Bowling Game</title>
-    <link rel="stylesheet" href="/src/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاكاة البولينغ</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #1a1a2e;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    #canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* شاشة التحميل */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #1a1a2e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #e0e0e0;
+      font-size: 18px;
+      gap: 16px;
+      z-index: 999;
+      transition: opacity 0.5s;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #333;
+      border-top-color: #7ec8e3;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
-    <div id="app">
-        <div id="canvas"></div>
-        <div class="ui-container">
-            <!-- Header -->
-            <div class="header">
-                <div class="title">🎳 BOWLING</div>
-                <div class="score-board">
-                    <div class="score-item">
-                        <div class="score-label">Pins Down</div>
-                        <div class="score-value" id="pinsDownDisplay">0</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Frame Score</div>
-                        <div class="score-value" id="frameScoreDisplay">0</div>
-                    </div>
-                    <div class="score-item">
-                        <div class="score-label">Total Score</div>
-                        <div class="score-value" id="totalScoreDisplay">0</div>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Stats Panel -->
-            <div class="stats-panel">
-                <div class="stat-line">
-                    <span class="stat-label">Ball Vel:</span>
-                    <span class="stat-value" id="ballVelDisplay">0.0</span>
-                </div>
-                <div class="stat-line">
-                    <span class="stat-label">Ball Spin:</span>
-                    <span class="stat-value" id="ballSpinDisplay">0.0</span>
-                </div>
-                <div class="stat-line">
-                    <span class="stat-label">Aim Angle:</span>
-                    <span class="stat-value" id="aimAngleDisplay">0°</span>
-                </div>
-                <div class="stat-line">
-                    <span class="stat-label">Frame:</span>
-                    <span class="stat-value" id="frameDisplay">1/10</span>
-                </div>
-            </div>
+  <!-- شاشة التحميل -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <span>جاري تحميل المحاكاة...</span>
+  </div>
 
-            <!-- Control Panel -->
-            <div class="control-panel">
-                <div class="control-section">
-                    <label class="control-label">
-                        <span>AIM (← →)</span>
-                        <span class="control-value" id="aimDisplay">0°</span>
-                    </label>
-                    <input type="range" id="aimSlider" class="slider" min="-45" max="45" value="0" step="1">
-                </div>
+  <!-- مسرح الرندرة -->
+  <canvas id="canvas"></canvas>
 
-                <div class="control-section">
-                    <label class="control-label">
-                        <span>POWER (↑ ↓)</span>
-                        <span class="control-value" id="powerDisplay">50%</span>
-                    </label>
-                    <input type="range" id="powerSlider" class="slider" min="10" max="100" value="50" step="1">
-                </div>
+  <!-- Three.js عبر importmap -->
+ <script type="module" src="/src/main.js"></script>
+<script>
+  window.addEventListener('load', () => {
+    document.getElementById('loader').classList.add('hidden');
+  });
+</script>
 
-                <div class="control-section">
-                    <label class="control-label">
-                        <span>SPIN (+ -)</span>
-                        <span class="control-value" id="spinDisplay">0%</span>
-                    </label>
-                    <input type="range" id="spinSlider" class="slider" min="-100" max="100" value="0" step="5">
-                </div>
-
-                <div class="button-group">
-                    <button class="btn btn-primary" id="throwBtn">THROW (SPACE)</button>
-                    <button class="btn btn-secondary" id="resetBtn">RESET (R)</button>
-                </div>
-
-                <div class="keyboard-hint">
-                    <strong>Controls:</strong><br>
-                    ← → Arrow Keys: Aim | ↑ ↓ Arrow Keys: Power<br>
-                    +/- Keys: Spin | SPACE: Throw | R: Reset
-                </div>
-            </div>
-
-            <!-- Message Display -->
-            <div class="message" id="message"></div>
-        </div>
-    </div>
-
-    <script type="module" src="/src/main.js"></script>
 </body>
 </html>
